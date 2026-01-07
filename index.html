@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Tuition</title>
+<style>
+/* ===== Base ===== */
+* {margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+body {background: #0a0a0a; color:#fff; overflow-x:hidden;}
+
+/* ===== Navbar ===== */
+nav{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:1rem 2rem;backdrop-filter:blur(10px);background:rgba(0,0,0,0.7);z-index:1000;}
+nav .logo{font-size:1.5rem;font-weight:bold;color:#00ffff;text-shadow:0 0 8px #00ffff;}
+nav ul{list-style:none;display:flex;gap:1.5rem;}
+nav ul li a{text-decoration:none;color:#fff;position:relative;}
+nav ul li a::after{content:'';position:absolute;width:0%;height:2px;background:#00ffff;bottom:-3px;left:0;transition:.3s;}
+nav ul li a:hover::after{width:100%;}
+
+/* ===== Hero ===== */
+.hero{min-height:90vh;display:flex;justify-content:center;align-items:center;position:relative;text-align:center;overflow:hidden;}
+.hero h1{font-size:3rem;margin-bottom:1rem;color:#00ffff;text-shadow:0 0 6px #00ffff,0 0 12px #00ffff;}
+.hero p{font-size:1.5rem;margin-bottom:2rem;color:#fff;text-shadow:0 0 3px #00ffff;}
+.hero-buttons .glow-btn{margin:0 1rem;}
+
+/* ===== Glow button ===== */
+.glow-btn{
+padding:.8rem 2rem;border:none;border-radius:50px;background:#111;color:#00ffff;font-weight:bold;cursor:pointer;
+position:relative;overflow:hidden;transition:.3s;box-shadow:0 0 6px #00ffff,0 0 12px #00ffff inset;}
+.glow-btn:hover{box-shadow:0 0 12px #00ffff,0 0 24px #00ffff inset; transform:scale(1.05);}
+.glow-btn::after{content:'';position:absolute;width:100%;height:100%;top:0;left:0;background:rgba(0,255,255,0.15);transform:scale(0);border-radius:50%;transition:.5s;}
+.glow-btn:active::after{transform:scale(1);transition:0s;}
+
+/* ===== Floating shapes (subtle) ===== */
+.hero-bg .float-shape{
+position:absolute;border-radius:50%;animation:float 6s infinite ease-in-out;
+box-shadow:0 0 10px #00ffff,0 0 15px #00ffff inset;opacity:0.2;
+}
+.shape1 { top:20%; left:10%; width:80px;height:80px; animation-delay:0s;}
+.shape2 { top:50%; left:70%; width:100px;height:100px; animation-delay:2s;}
+.shape3 { top:70%; left:40%; width:60px;height:60px; animation-delay:4s;}
+@keyframes float {0%,100%{transform:translateY(0px) rotate(0deg);}50%{transform:translateY(-20px) rotate(180deg);}}
+
+/* ===== Sections ===== */
+section{padding:5rem 2rem;text-align:center;position:relative;}
+section::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;z-index:-1;background:#0a0a0a;}
+
+/* ===== Courses ===== */
+.course-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;}
+.course-card{background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);padding:2rem;border-radius:15px;min-width:220px;transition:.3s;box-shadow:0 0 6px #00ffff;}
+.course-card:hover{transform:translateY(-5px);box-shadow:0 0 12px #00ffff,0 0 20px #00ffff inset;}
+
+/* ===== Teachers ===== */
+.teacher-cards{display:flex;flex-wrap:wrap;justify-content:center;gap:2rem;}
+.teacher-card{background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);padding:1.5rem;border-radius:15px;width:200px;text-align:center;transition:.3s;box-shadow:0 0 6px #00ffff;}
+.teacher-card:hover{transform:translateY(-5px);box-shadow:0 0 12px #00ffff,0 0 20px #00ffff inset;}
+.teacher-card img{border-radius:50%;border:2px solid #00ffff;padding:3px;margin-bottom:1rem;}
+
+/* ===== Routine Table ===== */
+.routine table{width:90%;margin:auto;border-collapse:collapse;}
+.routine th,.routine td{padding:1rem;border:1px solid rgba(0,255,255,0.2);transition:.3s;}
+.routine tr:hover{background:rgba(0,255,255,0.08);}
+
+/* ===== Results Counters ===== */
+.counters{display:flex;justify-content:center;gap:5rem;margin-top:2rem;}
+.counter h3{font-size:3rem;text-shadow:0 0 6px #00ffff;}
+
+/* ===== Admission Form ===== */
+#admissionForm{display:flex;flex-direction:column;align-items:center;gap:1rem;max-width:400px;margin:auto;background:rgba(0,0,0,0.6);backdrop-filter:blur(8px);padding:2rem;border-radius:15px;box-shadow:0 0 12px #00ffff;}
+#admissionForm input{width:100%;padding:.8rem;border-radius:50px;border:none;outline:none;background:rgba(0,0,0,0.3);color:#fff;}
+#admissionForm input:focus{box-shadow:0 0 12px #00ffff;}
+#success-msg{display:none;margin-top:1rem;color:#00ff99;}
+
+/* ===== Contact ===== */
+.contact-buttons{display:flex;flex-direction:column;gap:1rem;align-items:center;}
+.pulse-btn{animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 3px #00ffff;}50%{box-shadow:0 0 12px #00ffff;}100%{box-shadow:0 0 3px #00ffff;}}
+
+/* ===== Footer ===== */
+footer{background:rgba(0,0,0,0.7);padding:2rem;text-align:center;backdrop-filter:blur(8px);box-shadow:0 0 10px #00ffff;}
+footer .socials a{margin:0 1rem;text-decoration:none;color:#fff;transition:.3s;}
+footer .socials a:hover{color:#00ffff;}
+
+/* ===== Enroll Popup ===== */
+.enroll-popup{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.8);justify-content:center;align-items:center;z-index:2000;}
+.popup-content{background:rgba(0,0,0,0.85);backdrop-filter:blur(10px);padding:2rem;border-radius:15px;text-align:center;box-shadow:0 0 20px #00ffff;position:relative;}
+.popup-content .close-popup{position:absolute;top:10px;right:15px;font-size:2rem;cursor:pointer;color:#00ffff;}
+.popup-buttons .glow-btn{margin:0.5rem;}
+</style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav>
+<div class="logo">Smart Tuition</div>
+<ul>
+<li><a href="#home">Home</a></li>
+<li><a href="#courses">Courses</a></li>
+<li><a href="#teachers">Teachers</a></li>
+<li><a href="#routine">Routine</a></li>
+<li><a href="#results">Results</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+<div class="hero-bg">
+<span class="float-shape shape1"></span>
+<span class="float-shape shape2"></span>
+<span class="float-shape shape3"></span>
+</div>
+<div class="hero-content">
+<h1>ঘরে বসেই সেরা টিউশন নাও</h1>
+<p>অভিজ্ঞ শিক্ষক • সাশ্রয়ী ফি • নিশ্চিত সাফল্য</p>
+<div class="hero-buttons">
+<button class="glow-btn" onclick="scrollToSection('#admission')">এখনই ভর্তি হও</button>
+<button class="glow-btn" onclick="scrollToSection('#courses')">কোর্স দেখুন</button>
+</div>
+</div>
+</section>
+
+<!-- Courses -->
+<section class="courses" id="courses">
+<h2>ক্লাসগুলো</h2>
+<div class="course-cards">
+<div class="course-card"><h3>Class 5-6</h3><p>শিক্ষকের বেতন: ৪০০০ টাকা / সপ্তাহ (৩ দিন)</p><button class="glow-btn" onclick="openEnroll()">Enroll</button></div>
+<div class="course-card"><h3>Class 7-8</h3><p>শিক্ষকের বেতন: ৫০০০ টাকা / সপ্তাহ</p><button class="glow-btn" onclick="openEnroll()">Enroll</button></div>
+<div class="course-card"><h3>Class 9-10</h3><p>শিক্ষকের বেতন: ৬০০০ টাকা / সপ্তাহ</p><button class="glow-btn" onclick="openEnroll()">Enroll</button></div>
+<div class="course-card"><h3>HSC</h3><p>শিক্ষকের বেতন: ৯০০০ টাকা / সপ্তাহ</p><button class="glow-btn" onclick="openEnroll()">Enroll</button></div>
+<div class="course-card"><h3>Admission</h3><p>শিক্ষকের বেতন: ৮০০০ টাকা / সপ্তাহ</p><button class="glow-btn" onclick="openEnroll()">Enroll</button></div>
+</div>
+</section>
+
+<!-- Teachers -->
+<section class="teachers" id="teachers">
+<h2>আমাদের শিক্ষক</h2>
+<div class="teacher-cards">
+<div class="teacher-card"><img src="https://via.placeholder.com/150"><h3>Teacher Wanted</h3><p>Math | অভিজ্ঞতা: -</p><button class="glow-btn" onclick="openEnroll()">Register</button></div>
+<div class="teacher-card"><img src="https://via.placeholder.com/150"><h3>Teacher Wanted</h3><p>Physics | অভিজ্ঞতা: -</p><button class="glow-btn" onclick="openEnroll()">Register</button></div>
+<div class="teacher-card"><img src="https://via.placeholder.com/150"><h3>Teacher Wanted</h3><p>Chemistry | অভিজ্ঞতা: -</p><button class="glow-btn" onclick="openEnroll()">Register</button></div>
+</div>
+</section>
+
+<!-- Routine -->
+<section class="routine" id="routine">
+<h2>রুটিন</h2>
+<table>
+<thead><tr><th>Class</th><th>Day</th><th>Time</th><th>Teacher</th></tr></thead>
+<tbody>
+<tr><td>5-6</td><td>Mon, Wed, Fri</td><td>5pm-6pm</td><td>Teacher Wanted</td></tr>
+<tr><td>7-8</td><td>Tue, Thu, Sat</td><td>6pm-7pm</td><td>Teacher Wanted</td></tr>
+<tr><td>9-10</td><td>Mon, Wed, Fri</td><td>7pm-8pm</td><td>Teacher Wanted</td></tr>
+</tbody>
+</table>
+</section>
+
+<!-- Results -->
+<section class="results" id="results">
+<h2>সাফল্য</h2>
+<div class="counters">
+<div class="counter"><h3 id="students">0</h3><p>শিক্ষার্থী</p></div>
+<div class="counter"><h3 id="pass">0%</h3><p>পাশের হার</p></div>
+<div class="counter"><h3 id="teachers">0</h3><p>শিক্ষক</p></div>
+</div>
+</section>
+
+<!-- Admission -->
+<section class="admission" id="admission">
+<h2>ভর্তি ফর্ম</h2>
+<form id="admissionForm">
+<input type="text" placeholder="নাম" required>
+<input type="text" placeholder="ক্লাস" required>
+<input type="text" placeholder="বিষয়" required>
+<input type="tel" placeholder="মোবাইল নম্বর" required>
+<button type="submit" class="glow-btn">Submit</button>
+</form>
+<div id="success-msg">ধন্যবাদ! আপনার ফর্ম সাবমিট হয়েছে।</div>
+</section>
+
+<!-- Contact -->
+<section class="contact" id="contact">
+<h2>যোগাযোগ</h2>
+<div class="contact-buttons">
+<a href="https://wa.me/880123456789" class="glow-btn pulse-btn">WhatsApp</a>
+<a href="tel:+880123456789" class="glow-btn pulse-btn">Call</a>
+<p>Email: digitalpackbd.99@gmail.com</p>
+</div>
+</section>
+
+<footer>
+<p>© ২০২৬ Smart Tuition | All Rights Reserved</p>
+<div class="socials">
+<a href="#" class="glow-social">Facebook</a>
+<a href="#" class="glow-social">YouTube</a>
+<a href="#" class="glow-social">Instagram</a>
+</div>
+</footer>
+
+<div class="enroll-popup" id="enrollPopup">
+<div class="popup-content">
+<span class="close-popup" onclick="closeEnroll()">&times;</span>
+<p>To confirm this, please click here or register</p>
+<div class="popup-buttons">
+<a href="https://www.facebook.com/profile.php?id=61585660436507" target="_blank" class="glow-btn">Facebook</a>
+<a href="mailto:digitalpackbd.99@gmail.com" class="glow-btn">Email</a>
+<a href="https://l.facebook.com/l.php?u=https%3A%2F%2Fforms.gle%2FWfD8E5CpbBo1UywM7" target="_blank" class="glow-btn">Google Form</a>
+</div>
+</div>
+</div>
+
+<script>
+// Smooth scroll
+function scrollToSection(section){document.querySelector(section).scrollIntoView({behavior:'smooth'});}
+
+// Enroll popup
+function openEnroll(){document.getElementById('enrollPopup').style.display='flex';}
+function closeEnroll(){document.getElementById('enrollPopup').style.display='none';}
+
+// Admission form
+document.getElementById('admissionForm').addEventListener('submit',function(e){
+e.preventDefault(); document.getElementById('success-msg').style.display='block';
+this.reset();
+});
+
+// Counters
+let studentCount=0, passCount=0, teacherCount=0;
+function animateCounters(){
+let sc=document.getElementById('students'), pc=document.getElementById('pass'), tc=document.getElementById('teachers');
+let si=setInterval(()=>{if(studentCount>=150) clearInterval(si); else {studentCount+=3; sc.innerText=studentCount;}},30);
+let pi=setInterval(()=>{if(passCount>=95) clearInterval(pi); else {passCount++; pc.innerText=passCount+'%';}},50);
+let ti=setInterval(()=>{if(teacherCount>=15) clearInterval(ti); else {teacherCount++; tc.innerText=teacherCount;}},150);
+}
+window.addEventListener('scroll',function(){
+let results=document.getElementById('results').getBoundingClientRect().top;
+if(results<window.innerHeight){animateCounters(); window.removeEventListener('scroll',arguments.callee);}});
+</script>
+</body>
+</html>
